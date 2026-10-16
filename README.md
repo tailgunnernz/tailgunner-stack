@@ -9,7 +9,7 @@ Tailgunner's default stack for the Pro theme (6.9+). It replaces Pro Starter's G
   - **Typography:** root font size, body and heading font/weight/colour, line-heights, h1–h6 letter spacing, h0–h6 sizes (per breakpoint), link colours.
   - **CF7 Forms:** button and input styling. Shown and output only while Contact Form 7 is active.
   - **Hidden:** Blank's Social (which holds Open Graph) and Portfolio groups. Their saved values are left alone.
-  - **Fixed CSS:** `overflow-x: clip`, underlined content links, `small` at 0.64em.
+  - **Fixed CSS:** `overflow-x: clip`, underlined content links, `small` at 0.64em, and near-instant animations/transitions for visitors whose device asks for reduced motion.
 - **Defaults** (`includes/defaults.php`) are saved to the site the first time the plugin runs, only where nothing is saved yet. Changing a default in a later release only affects sites that don't have that setting.
 - **Activation** switches the site to the Tailgunner stack. **Deactivation** switches it back to Starter, which reads the same `x_*` settings.
 - **Cornerstone Forms:**

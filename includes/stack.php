@@ -35,6 +35,7 @@ add_action( 'cs_theme_options_before_init', function () {
 			function () {
 				return tg_stack_render_css( 'typography.php' );
 			},
+			TG_STACK_DIR . 'css/motion.css',
 			function () {
 				return tg_stack_cf7_css();
 			},
