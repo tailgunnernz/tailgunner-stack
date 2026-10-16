@@ -5,9 +5,9 @@
  *
  *   add_filter( 'tg_stack_tweak_disable_jquery_everywhere', '__return_false' );
  *
- * Tweaks: remove_generator, dequeue_block_library, remove_global_styles,
- * jquery_passive_listeners, disable_jquery_everywhere,
- * disable_custom_fields_map, eager_no_lazy_images.
+ * Tweaks: remove_generator, remove_emoji, remove_head_links,
+ * dequeue_block_library, remove_global_styles, jquery_passive_listeners,
+ * disable_jquery_everywhere, disable_custom_fields_map, eager_no_lazy_images.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,7 +24,29 @@ add_action( 'init', function () {
 	}
 } );
 
-// Block library CSS is only needed on blog posts.
+// Emoji detection script, its settings and styles (browsers draw emoji
+// natively). Admin screens keep them.
+add_action( 'init', function () {
+	if ( tg_stack_tweak_enabled( 'remove_emoji' ) ) {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		add_filter( 'emoji_svg_url', '__return_false' );
+	}
+} );
+
+// Shortlink (head tag and HTTP header), RSD and oEmbed discovery links.
+add_action( 'init', function () {
+	if ( tg_stack_tweak_enabled( 'remove_head_links' ) ) {
+		remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+		remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+		remove_action( 'wp_head', 'rsd_link' );
+		remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 4 );
+		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+	}
+} );
+
+// Block library and classic theme block styles are only needed on blog posts.
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! tg_stack_tweak_enabled( 'dequeue_block_library' ) || ( is_single() && 'post' === get_post_type() ) ) {
 		return;
@@ -33,14 +55,20 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'wp-block-library-theme' );
 	wp_dequeue_style( 'wc-blocks-style' );
+	wp_dequeue_style( 'classic-theme-styles' );
 }, 100 );
 
-// Block theme global styles and SVG filters.
-add_action( 'init', function () {
-	if ( tg_stack_tweak_enabled( 'remove_global_styles' ) ) {
-		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
-		remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
+// Block theme global styles and SVG filters, outside blog posts (block colour
+// and font size presets in post content need them). WordPress prints global
+// styles from both hooks; the footer copy is hoisted into the head.
+add_action( 'wp', function () {
+	if ( ! tg_stack_tweak_enabled( 'remove_global_styles' ) || ( is_single() && 'post' === get_post_type() ) ) {
+		return;
 	}
+
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+	remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+	remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
 } );
 
 // Passive touch and wheel listeners for jQuery. Only prints on sites where
