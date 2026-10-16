@@ -26,14 +26,14 @@ Tailgunner's default stack for the Pro theme (6.9+). It replaces Pro Starter's G
 
 These live in Pro Starter's database and come with every clone. Rebuild them from this repo if Pro Starter is ever recreated.
 
-- **Spacing variables** (Cornerstone > Global Variables). Pick them in any field via Global > Variable (var), or type `var(--section-y)`:
+- **Spacing variables** (Cornerstone > Global Variables). Pick them in any field via Global > Variable (var), or type `var(--spacing-y)`:
 
   | Variable | Base | Below 767px |
   |---|---|---|
-  | `section-y` | 3.75rem (60px) | 2.5rem |
-  | `gap-s` | 0.75rem | |
-  | `gap-m` | 1.125rem | |
-  | `gap-l` | 3.375rem (54px) | 2.25rem |
+  | `spacing-y` | 5rem | 3rem |
+  | `gap-s` | 1rem | |
+  | `gap-m` | 2rem | |
+  | `gap-l` | 3rem | 2rem |
 
 - **Components** (Element Library group "Tailgunner"), built from `components/*.json` with the Cornerstone bridge (`cornerstone_component_create`). Instance values go in `_p_data` as an object, not a JSON string.
   - **Contact Form** (`contact-form.json`): Cornerstone Forms with Name, Email, Phone, Message, honeypot and Turnstile. Settings: recipient (defaults to `{{dc:tg:admin_email}}`), subject, button label, success message.
