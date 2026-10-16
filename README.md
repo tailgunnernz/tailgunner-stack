@@ -22,6 +22,23 @@ Tailgunner's default stack for the Pro theme (6.9+). It replaces Pro Starter's G
   add_filter( 'tg_stack_tweak_disable_jquery_everywhere', '__return_false' );
   ```
 
+## Pro Starter setup (not in the plugin)
+
+These live in Pro Starter's database and come with every clone. Rebuild them from this repo if Pro Starter is ever recreated.
+
+- **Spacing variables** (Cornerstone > Global Variables). Pick them in any field via Global > Variable (var), or type `var(--section-y)`:
+
+  | Variable | Base | Below 767px |
+  |---|---|---|
+  | `section-y` | 3.75rem (60px) | 2.5rem |
+  | `gap-s` | 0.75rem | |
+  | `gap-m` | 1.125rem | |
+  | `gap-l` | 3.375rem (54px) | 2.25rem |
+
+- **Components** (Element Library group "Tailgunner"), built from `components/*.json` with the Cornerstone bridge (`cornerstone_component_create`). Instance values go in `_p_data` as an object, not a JSON string.
+  - **Contact Form** (`contact-form.json`): Cornerstone Forms with Name, Email, Phone, Message, honeypot and Turnstile. Settings: recipient (defaults to `{{dc:tg:admin_email}}`), subject, button label, success message.
+  - **Button** (`button.json`): one component, five styles (primary, secondary, tertiary, outline primary, outline secondary) chosen by a Style setting. Also label, link, open in new tab, width (auto/full), space above/below. Sideways spacing comes from the parent row's gap.
+
 ## Child theme fallback
 
 If the plugin is missing, or WordPress switches it off without its deactivation step (a manual, non-cron update deactivates plugins silently), `x_stack` still points at the Tailgunner stack and Pro renders blank pages. Pro Starter's child theme carries this guard so the site falls back to Starter instead:

@@ -1,0 +1,174 @@
+{
+  "_type": "layout-div",
+  "_label": "Button",
+  "layout_div_width": "{{dc:p:width}}",
+  "layout_div_margin": "{{dc:p:margin_top}} 0px {{dc:p:margin_bottom}} 0px",
+  "_p_json": "{\"label\": {\"type\": \"text\", \"label\": \"Label\", \"initial\": \"Learn more\"}, \"link\": {\"type\": \"text\", \"label\": \"Link\", \"initial\": \"#\"}, \"style\": {\"type\": \"select\", \"label\": \"Style\", \"initial\": \"primary\", \"options\": [{\"value\": \"primary\", \"label\": \"Primary\"}, {\"value\": \"secondary\", \"label\": \"Secondary\"}, {\"value\": \"tertiary\", \"label\": \"Tertiary\"}, {\"value\": \"outline-primary\", \"label\": \"Outline primary\"}, {\"value\": \"outline-secondary\", \"label\": \"Outline secondary\"}]}, \"new_tab\": {\"type\": \"choose\", \"label\": \"Open in\", \"initial\": \"\", \"options\": [{\"value\": \"\", \"label\": \"Same tab\"}, {\"value\": \"1\", \"label\": \"New tab\"}]}, \"width\": {\"type\": \"choose\", \"label\": \"Width\", \"initial\": \"auto\", \"options\": [{\"value\": \"auto\", \"label\": \"Auto\"}, {\"value\": \"100%\", \"label\": \"Full\"}]}, \"margin_top\": {\"type\": \"text\", \"label\": \"Space above\", \"initial\": \"0px\"}, \"margin_bottom\": {\"type\": \"text\", \"label\": \"Space below\", \"initial\": \"0px\"}}",
+  "_modules": [
+    {
+      "_type": "button",
+      "anchor_tag": "a",
+      "anchor_href": "{{dc:p:link}}",
+      "anchor_blank": "{{dc:p:new_tab}}",
+      "anchor_text_primary_content": "{{dc:p:label}}",
+      "anchor_width": "{{dc:p:width}}",
+      "anchor_padding": "0.6em 1.2em 0.6em 1.2em",
+      "anchor_text_margin": "0px",
+      "anchor_border_width": "2px",
+      "anchor_border_style": "solid",
+      "anchor_border_radius": "3px",
+      "anchor_box_shadow_dimensions": "0em 0em 0em 0em",
+      "anchor_primary_font_size": "1.125rem",
+      "anchor_primary_font_weight": "fw-bold",
+      "anchor_primary_line_height": "1.2",
+      "_label": "Primary",
+      "anchor_bg_color": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_bg_color_alt": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_primary_text_color": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_primary_text_color_alt": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_border_color": "transparent",
+      "anchor_border_color_alt": "transparent",
+      "show_condition": [
+        {
+          "group": true,
+          "condition": "expression:string",
+          "operand": "{{dc:p:style}}",
+          "operator": "is",
+          "value": "primary"
+        }
+      ]
+    },
+    {
+      "_type": "button",
+      "anchor_tag": "a",
+      "anchor_href": "{{dc:p:link}}",
+      "anchor_blank": "{{dc:p:new_tab}}",
+      "anchor_text_primary_content": "{{dc:p:label}}",
+      "anchor_width": "{{dc:p:width}}",
+      "anchor_padding": "0.6em 1.2em 0.6em 1.2em",
+      "anchor_text_margin": "0px",
+      "anchor_border_width": "2px",
+      "anchor_border_style": "solid",
+      "anchor_border_radius": "3px",
+      "anchor_box_shadow_dimensions": "0em 0em 0em 0em",
+      "anchor_primary_font_size": "1.125rem",
+      "anchor_primary_font_weight": "fw-bold",
+      "anchor_primary_line_height": "1.2",
+      "_label": "Secondary",
+      "anchor_bg_color": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_bg_color_alt": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_primary_text_color": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_primary_text_color_alt": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_border_color": "transparent",
+      "anchor_border_color_alt": "transparent",
+      "show_condition": [
+        {
+          "group": true,
+          "condition": "expression:string",
+          "operand": "{{dc:p:style}}",
+          "operator": "is",
+          "value": "secondary"
+        }
+      ]
+    },
+    {
+      "_type": "button",
+      "anchor_tag": "a",
+      "anchor_href": "{{dc:p:link}}",
+      "anchor_blank": "{{dc:p:new_tab}}",
+      "anchor_text_primary_content": "{{dc:p:label}}",
+      "anchor_width": "{{dc:p:width}}",
+      "anchor_padding": "0.6em 1.2em 0.6em 1.2em",
+      "anchor_text_margin": "0px",
+      "anchor_border_width": "2px",
+      "anchor_border_style": "solid",
+      "anchor_border_radius": "3px",
+      "anchor_box_shadow_dimensions": "0em 0em 0em 0em",
+      "anchor_primary_font_size": "1.125rem",
+      "anchor_primary_font_weight": "fw-bold",
+      "anchor_primary_line_height": "1.2",
+      "_label": "Tertiary",
+      "anchor_bg_color": "transparent",
+      "anchor_bg_color_alt": "transparent",
+      "anchor_primary_text_color": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_primary_text_color_alt": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_border_color": "transparent",
+      "anchor_border_color_alt": "transparent",
+      "show_condition": [
+        {
+          "group": true,
+          "condition": "expression:string",
+          "operand": "{{dc:p:style}}",
+          "operator": "is",
+          "value": "tertiary"
+        }
+      ]
+    },
+    {
+      "_type": "button",
+      "anchor_tag": "a",
+      "anchor_href": "{{dc:p:link}}",
+      "anchor_blank": "{{dc:p:new_tab}}",
+      "anchor_text_primary_content": "{{dc:p:label}}",
+      "anchor_width": "{{dc:p:width}}",
+      "anchor_padding": "0.6em 1.2em 0.6em 1.2em",
+      "anchor_text_margin": "0px",
+      "anchor_border_width": "2px",
+      "anchor_border_style": "solid",
+      "anchor_border_radius": "3px",
+      "anchor_box_shadow_dimensions": "0em 0em 0em 0em",
+      "anchor_primary_font_size": "1.125rem",
+      "anchor_primary_font_weight": "fw-bold",
+      "anchor_primary_line_height": "1.2",
+      "_label": "Outline primary",
+      "anchor_bg_color": "transparent",
+      "anchor_bg_color_alt": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_primary_text_color": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_primary_text_color_alt": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_border_color": "global-color:hD7eHJdz5b9ddZgsyo",
+      "anchor_border_color_alt": "global-color:hD7eHJdz5b9ddZgsyo",
+      "show_condition": [
+        {
+          "group": true,
+          "condition": "expression:string",
+          "operand": "{{dc:p:style}}",
+          "operator": "is",
+          "value": "outline-primary"
+        }
+      ]
+    },
+    {
+      "_type": "button",
+      "anchor_tag": "a",
+      "anchor_href": "{{dc:p:link}}",
+      "anchor_blank": "{{dc:p:new_tab}}",
+      "anchor_text_primary_content": "{{dc:p:label}}",
+      "anchor_width": "{{dc:p:width}}",
+      "anchor_padding": "0.6em 1.2em 0.6em 1.2em",
+      "anchor_text_margin": "0px",
+      "anchor_border_width": "2px",
+      "anchor_border_style": "solid",
+      "anchor_border_radius": "3px",
+      "anchor_box_shadow_dimensions": "0em 0em 0em 0em",
+      "anchor_primary_font_size": "1.125rem",
+      "anchor_primary_font_weight": "fw-bold",
+      "anchor_primary_line_height": "1.2",
+      "_label": "Outline secondary",
+      "anchor_bg_color": "transparent",
+      "anchor_bg_color_alt": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_primary_text_color": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_primary_text_color_alt": "global-color:9BEIDp7Chi6UvJ105M",
+      "anchor_border_color": "global-color:2KvewVzrM5GN5h2THJ",
+      "anchor_border_color_alt": "global-color:2KvewVzrM5GN5h2THJ",
+      "show_condition": [
+        {
+          "group": true,
+          "condition": "expression:string",
+          "operand": "{{dc:p:style}}",
+          "operator": "is",
+          "value": "outline-secondary"
+        }
+      ]
+    }
+  ]
+}
