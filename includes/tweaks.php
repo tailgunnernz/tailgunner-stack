@@ -7,7 +7,8 @@
  *
  * Tweaks: remove_generator, remove_emoji, remove_head_links,
  * dequeue_block_library, remove_global_styles, jquery_passive_listeners,
- * disable_jquery_everywhere, disable_custom_fields_map, eager_no_lazy_images.
+ * disable_jquery_everywhere, disable_custom_fields_map, disable_ai,
+ * eager_no_lazy_images.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -113,6 +114,13 @@ add_filter( 'cs_use_jquery_everywhere', function ( $use ) {
 // Remove Themeco's custom fields additions to menus.
 add_filter( 'cs_use_custom_fields_map', function ( $use ) {
 	return tg_stack_tweak_enabled( 'disable_custom_fields_map' ) ? false : $use;
+} );
+
+// Turn off Pro 11's AI (Studio, Instant Builds, chat and the Cornerstone MCP
+// plugin's connection). Pro checks this on after_setup_theme and loads none of
+// it when false. Older versions of Pro never ask.
+add_filter( 'cs_ai_enabled', function ( $enabled ) {
+	return tg_stack_tweak_enabled( 'disable_ai' ) ? false : $enabled;
 } );
 
 // Images with an x-no-lazy class load eagerly at high priority (hero images).

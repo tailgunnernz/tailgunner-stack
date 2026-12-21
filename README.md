@@ -16,7 +16,7 @@ Tailgunner's default stack for the Pro theme (6.9+). It replaces Pro Starter's G
   - Turnstile keys come from the Simple Cloudflare Turnstile plugin when it's active and has keys. Otherwise Cornerstone > Settings > Forms is used. With no keys anywhere, Turnstile elements render nothing and skip their check, so forms still submit (the honeypot still applies).
   - The all-fields email table (`{{dc:form:data_table}}`) shows input labels and leaves out fields starting with `cs_`, `cs-` or `_` (honeypot, Cornerstone's form id, nonces).
   - `{{dc:tg:admin_email}}` outputs the site's admin email (the contact form component's default recipient).
-- **Front-end tweaks** (`includes/tweaks.php`): remove the WP version tag, emoji script and styles, and the shortlink/RSD/oEmbed discovery links, dequeue block library and classic theme CSS outside posts, remove global styles, passive jQuery listeners, stop Pro loading jQuery everywhere, turn off Themeco's custom fields map, eager-load `x-no-lazy` images. Turn one off for a site from its child theme:
+- **Front-end tweaks** (`includes/tweaks.php`): remove the WP version tag, emoji script and styles, and the shortlink/RSD/oEmbed discovery links, dequeue block library and classic theme CSS outside posts, remove global styles, passive jQuery listeners, stop Pro loading jQuery everywhere, turn off Themeco's custom fields map, turn off Pro 11's AI features, eager-load `x-no-lazy` images. Turn one off for a site from its child theme:
 
   ```php
   add_filter( 'tg_stack_tweak_disable_jquery_everywhere', '__return_false' );
